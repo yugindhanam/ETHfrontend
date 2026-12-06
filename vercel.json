@@ -1,0 +1,97 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/work/([a-z0-9-]+)/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/pages/$1.rsc",
+      "headers": {
+        "Content-Type": "text/x-component",
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    },
+    {
+      "src": "/work/([a-z0-9-]+)/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "_rsc"
+        }
+      ],
+      "dest": "/pages/$1.rsc",
+      "headers": {
+        "Content-Type": "text/x-component",
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    },
+    {
+      "src": "/(?:work|services|about|contact)?/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "Content-Type": "text/x-component",
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    },
+    {
+      "src": "/(?:work|services|about|contact)?/?",
+      "has": [
+        {
+          "type": "query",
+          "key": "_rsc"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "Content-Type": "text/x-component",
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    },
+    {
+      "src": "/_next/image",
+      "has": [
+        {
+          "type": "query",
+          "key": "url",
+          "value": "/(?<image>[a-zA-Z0-9_./-]+)"
+        }
+      ],
+      "dest": "/$image"
+    },
+    {
+      "src": "/work/([a-z0-9-]+)/?",
+      "dest": "/pages/$1.html",
+      "headers": {
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    },
+    {
+      "src": "/(?:work|services|about|contact)?/?",
+      "dest": "/index.html",
+      "headers": {
+        "Cache-Control": "no-store",
+        "Vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
+      }
+    }
+  ]
+}

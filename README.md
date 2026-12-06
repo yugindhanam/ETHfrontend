@@ -18,7 +18,7 @@ npm run preview   # Serve an existing build
 npm run typecheck # Check build/server script syntax
 ```
 
-The preview server binds to `127.0.0.1`. It serves local media, image requests, and route-specific Next.js Flight responses. Use this server for preview; generic static hosting needs equivalent route handling. Nothing is deployed by these commands.
+The preview server binds to `127.0.0.1`. It serves local media, image requests, and route-specific Next.js Flight responses. Use this server for local preview. The included `vercel.json` supplies equivalent route handling on Vercel. Nothing is deployed by these commands.
 
 ## Folder structure
 
@@ -47,3 +47,9 @@ The included media is ready to use. Optional regeneration with `scripts/generate
 - This repository contains frontend code and required local assets, not the original ZIP, development screenshots, backend, private environment files or credentials.
 
 See [verification details](docs/frontend-verification.md). Historical screenshot artifacts mentioned there remain in the original development workspace.
+
+## Deploy on Vercel
+
+Import this repository with **Framework Preset: Other** and **Root Directory: `.`** (the repository root, where `package.json` and `vercel.json` live). The checked-in configuration sets **Build Command: `npm run build`** and **Output Directory: `dist`**. Do not select the Next.js preset: the supplied runtime is already compiled, and this project uses its own build script.
+
+The routing configuration serves HTML pages, React Flight responses for client navigation, and local image requests. Assets and video range requests are served by Vercel's static file hosting. After changing deployment settings, redeploy the latest `main` commit and open that deployment's URL.
