@@ -1,0 +1,22 @@
+{
+  "stack": [
+    { "name": "React", "logo": "/logos/tech-0.svg", "color": "#7d919f" },
+    { "name": "Next.js", "logo": "/logos/tech-1.svg", "color": "#7d919f" },
+    { "name": "ENS", "logo": "/logos/tech-2.svg", "color": "#7d919f" },
+    { "name": "Hedera", "logo": "/logos/tech-3.svg", "color": "#7d919f" },
+    { "name": "TypeScript", "logo": "/logos/tech-4.svg", "color": "#7d919f" },
+    { "name": "Node.js", "logo": "/logos/tech-5.svg", "color": "#7d919f" },
+    { "name": "HCS", "logo": "/logos/tech-6.svg", "color": "#7d919f" },
+    { "name": "x402", "logo": "/logos/tech-7.svg", "color": "#7d919f" },
+    { "name": "Gemini", "logo": "/logos/tech-8.svg", "color": "#7d919f" },
+    { "name": "CoinGecko", "logo": "/logos/tech-9.svg", "color": "#7d919f" },
+    { "name": "SaucerSwap", "logo": "/logos/tech-10.svg", "color": "#7d919f" },
+    { "name": "Zod", "logo": "/logos/tech-11.svg", "color": "#7d919f" },
+    { "name": "Vitest", "logo": "/logos/tech-12.svg", "color": "#7d919f" },
+    { "name": "pnpm", "logo": "/logos/tech-13.svg", "color": "#7d919f" },
+    { "name": "Git", "logo": "/logos/tech-14.svg", "color": "#7d919f" },
+    { "name": "Motion", "logo": "/logos/tech-15.svg", "color": "#7d919f" },
+    { "name": "Lenis", "logo": "/logos/tech-16.svg", "color": "#7d919f" },
+    { "name": "WebGL", "logo": "/logos/tech-17.svg", "color": "#7d919f" }
+  ]
+}

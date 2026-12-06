@@ -1,0 +1,25 @@
+function s2(props) {
+  const [asset, setAsset] = p.useState("HBAR");
+  const [status, setStatus] = p.useState("");
+  const { blocksToPixels } = v.useGrid();
+  const visible = props.isScrolled && !props.isExiting;
+  const command = "pnpm buy " + asset;
+  const fieldStyle = { height: blocksToPixels(1), opacity: visible ? 1 : 0, transition: "opacity 300ms" };
+  const border = () => r.jsx(y.CorneredBorder, { active: props.cornerActive, hidden: props.isExiting, collapseRight: true, collapseBottom: true });
+  return r.jsxs(s.motion.form, {
+    className: "w-full", initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: .5, ease: "easeOut" },
+    onSubmit: async event => { event.preventDefault(); try { await navigator.clipboard.writeText(command); setStatus("Copied — follow repository setup first"); } catch { setStatus("Select and copy the command above"); } },
+    children: [
+      r.jsxs("div", { className: "relative w-full", style: fieldStyle, children: [
+        r.jsx("label", { htmlFor: "brief-asset", className: "sr-only", children: "Market token" }),
+        r.jsx("select", { id: "brief-asset", value: asset, onChange: event => { setAsset(event.target.value); setStatus(""); }, className: "h-full w-full bg-transparent px-3 grid-font--sm text-text-primary", children: ["HBAR", "SAUCE", "PACK", "USDC"].map(value => r.jsx("option", { value, children: value + " · Research brief" }, value)) }), border()
+      ] }),
+      r.jsxs("div", { className: "relative w-full flex items-center px-3 grid-font--sm text-text-secondary", style: fieldStyle, children: ["2 HBAR · Hedera testnet · Setup required", border()] }),
+      r.jsxs("div", { className: "relative w-full", style: { ...fieldStyle, height: blocksToPixels(props.messageRows || 3) }, children: [
+        r.jsx("label", { htmlFor: "brief-command", className: "sr-only", children: "CLI command and setup instructions" }),
+        r.jsx("textarea", { id: "brief-command", readOnly: true, value: command + "\n\nRun from the configured repository.\nRequires your testnet buyer account and a deployed service. This preview does not submit a payment.", className: "w-full h-full bg-transparent p-3 grid-font--sm text-text-secondary resize-none" }), border()
+      ] }),
+      r.jsxs("button", { type: "submit", className: "relative w-full flex items-center justify-center ui-chrome btn-hover-accent cursor-pointer", style: { ...fieldStyle, marginTop: blocksToPixels(props.submitGapBlocks || 0) }, children: [r.jsx("span", { role: "status", children: status || "Copy command" }), border()] })
+    ]
+  });
+}

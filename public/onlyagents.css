@@ -1,0 +1,14 @@
+/* Content-only adaptations. Grid dimensions and motion remain in the reference runtime. */
+#brief-asset option {
+  color: #202126;
+  background: #f9f9f9;
+}
+#brief-command:focus-visible,
+#brief-asset:focus-visible {
+  outline: 1px solid var(--text-primary);
+  outline-offset: -4px;
+}
+.oa-wordmark {
+  font: inherit;
+  letter-spacing: -0.05em;
+}

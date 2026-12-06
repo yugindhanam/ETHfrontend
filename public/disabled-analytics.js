@@ -1,0 +1,1 @@
+/* Reference analytics intentionally disabled in the local OnlyAgents frontend. */
